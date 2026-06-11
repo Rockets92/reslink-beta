@@ -1,0 +1,15 @@
+{
+  "name": "reslink",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Frontend comune per link personali + template Worker personale Cloudflare",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "preview": "npm --prefix frontend run preview",
+    "typecheck": "npm --prefix frontend run typecheck"
+  }
+}

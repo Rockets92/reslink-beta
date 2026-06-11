@@ -1,0 +1,85 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Manrope", system-ui, sans-serif;
+  background:
+    radial-gradient(circle at 15% 18%, rgba(34, 211, 238, 0.18), transparent 35%),
+    radial-gradient(circle at 82% 0%, rgba(16, 185, 129, 0.2), transparent 35%),
+    linear-gradient(135deg, #060b16 0%, #0b162d 55%, #111e3b 100%);
+  color: #f2f5ff;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  min-height: 100vh;
+}
+
+.light body {
+  background:
+    radial-gradient(circle at 10% 8%, rgba(56, 189, 248, 0.14), transparent 36%),
+    radial-gradient(circle at 85% 6%, rgba(20, 184, 166, 0.18), transparent 28%),
+    linear-gradient(180deg, #e9f4ff 0%, #dce7f7 100%);
+  color: #13213b;
+}
+
+.pb-safe {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 0.75rem);
+}
+
+.glass-panel {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, rgba(17, 27, 51, 0.84), rgba(8, 14, 29, 0.8));
+  box-shadow: 0 16px 40px rgba(2, 9, 24, 0.48);
+  backdrop-filter: blur(14px);
+}
+
+.light .glass-panel {
+  border: 1px solid rgba(255, 255, 255, 0.46);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.77), rgba(235, 244, 255, 0.73));
+  box-shadow: 0 14px 36px rgba(85, 109, 143, 0.22);
+}
+
+.light .text-white {
+  color: #15233d;
+}
+
+.light .text-slate-300,
+.light .text-slate-200,
+.light .text-slate-100 {
+  color: #344868;
+}
+
+.row-lane-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.34) transparent;
+}
+
+.row-lane-scroll::-webkit-scrollbar {
+  height: 7px;
+}
+
+.row-lane-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.row-lane-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.34);
+  border-radius: 999px;
+}
