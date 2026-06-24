@@ -7,7 +7,7 @@ const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET,POST,DELETE,OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type",
-  "Access-Control-Max-Age": "86400"
+  "Access-Control-Max-Age": "600"
 };
 
 class ApiError extends Error {
@@ -141,7 +141,7 @@ async function handleSaveRow(request, env) {
 
   const primaryTitle = parseText(primaryInput.title, "primary.title", 60);
   const primaryUrl = parseUrl(primaryInput.url, "primary.url");
-  const primaryImageUrl = parseUrl(primaryInput.imageUrl, "primary.imageUrl");
+  const primaryImageUrl = parseOptionalUrl(primaryInput.imageUrl, "primary.imageUrl");
 
   const state = await readState(env);
   const existingRowId = payload.id ? parseId(payload.id, "id") : null;
@@ -210,7 +210,7 @@ async function handleSaveSublink(request, env) {
   const rowId = parseId(payload.rowId, "rowId");
   const title = parseText(payload.title, "title", 60);
   const linkUrl = parseUrl(payload.url, "url");
-  const imageUrl = parseUrl(payload.imageUrl, "imageUrl");
+  const imageUrl = parseOptionalUrl(payload.imageUrl, "imageUrl");
 
   const state = await readState(env);
   const row = state.rows.find((item) => item.id === rowId);
@@ -432,9 +432,10 @@ function sanitizeState(input) {
           const primaryTitle =
             typeof primary.title === "string" && primary.title.trim() ? primary.title.trim() : "Link principale";
           const primaryUrl = isSafeUrl(primary.url) ? primary.url : "https://example.com";
-          const primaryImageUrl = isSafeUrl(primary.imageUrl)
-            ? primary.imageUrl
-            : "https://images.unsplash.com/photo-1522199710521-72d69614c702?auto=format&fit=crop&w=500&q=80";
+          const primaryImageUrl = sanitizeImageUrl(
+            primary.imageUrl,
+            "https://images.unsplash.com/photo-1522199710521-72d69614c702?auto=format&fit=crop&w=500&q=80"
+          );
 
           const sublinks = Array.isArray(row.sublinks)
             ? row.sublinks
@@ -443,9 +444,10 @@ function sanitizeState(input) {
                   id: typeof item.id === "string" ? item.id : `sub_${crypto.randomUUID()}`,
                   title: typeof item.title === "string" && item.title.trim() ? item.title.trim() : "Sottolink",
                   url: isSafeUrl(item.url) ? item.url : "https://example.com",
-                  imageUrl: isSafeUrl(item.imageUrl)
-                    ? item.imageUrl
-                    : "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=500&q=80",
+                  imageUrl: sanitizeImageUrl(
+                    item.imageUrl,
+                    "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=500&q=80"
+                  ),
                   position: index
                 }))
             : [];
@@ -577,6 +579,35 @@ function parseUrl(value, field) {
   }
 
   return trimmed;
+}
+
+function parseOptionalUrl(value, field) {
+  if (value === undefined || value === null) {
+    return "";
+  }
+
+  if (typeof value !== "string") {
+    throw new ApiError(400, "VALIDATION_ERROR", `Campo ${field} non valido`);
+  }
+
+  const trimmed = value.trim();
+  if (!trimmed) {
+    return "";
+  }
+
+  if (!isSafeUrl(trimmed)) {
+    throw new ApiError(400, "VALIDATION_ERROR", `Campo ${field} deve essere un URL valido`);
+  }
+
+  return trimmed;
+}
+
+function sanitizeImageUrl(value, fallback) {
+  if (typeof value === "string" && value.trim() === "") {
+    return "";
+  }
+
+  return isSafeUrl(value) ? value : fallback;
 }
 
 function parseStringArray(value, field) {
