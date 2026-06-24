@@ -123,7 +123,9 @@ export const RowEditModal = ({
           </label>
 
           <label className="block">
-            <span className="mb-1 block text-xs text-slate-300">URL immagine principale</span>
+            <span className="mb-1 block text-xs text-slate-300">
+              URL immagine principale (opzionale)
+            </span>
             <input
               value={values.primaryImageUrl}
               onChange={(event) =>
@@ -133,8 +135,8 @@ export const RowEditModal = ({
                 }))
               }
               type="url"
+              placeholder="Lascia vuoto per un'icona generata"
               className="w-full rounded-xl border border-white/10 bg-surface-800 px-3 py-2 text-sm text-slate-100"
-              required
             />
           </label>
 

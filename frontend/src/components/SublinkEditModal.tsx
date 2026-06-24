@@ -107,7 +107,7 @@ export const SublinkEditModal = ({
           </label>
 
           <label className="block">
-            <span className="mb-1 block text-xs text-slate-300">URL immagine</span>
+            <span className="mb-1 block text-xs text-slate-300">URL immagine (opzionale)</span>
             <input
               value={values.imageUrl}
               onChange={(event) =>
@@ -117,8 +117,8 @@ export const SublinkEditModal = ({
                 }))
               }
               type="url"
+              placeholder="Lascia vuoto per un'icona generata"
               className="w-full rounded-xl border border-white/10 bg-surface-800 px-3 py-2 text-sm text-slate-100"
-              required
             />
           </label>
 

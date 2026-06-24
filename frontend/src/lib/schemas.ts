@@ -14,6 +14,15 @@ const urlField = z
   .url("Inserisci un URL valido")
   .max(2048, "URL troppo lungo");
 
+// Image is optional: an empty value falls back to a generated letter icon.
+const optionalImageUrlField = z
+  .string()
+  .trim()
+  .max(2048, "URL troppo lungo")
+  .refine((value) => value === "" || /^https?:\/\//.test(value), {
+    message: "Inserisci un URL valido"
+  });
+
 const textField = (max: number, label: string) =>
   z
     .string()
@@ -25,12 +34,12 @@ export const rowInputSchema = z.object({
   title: textField(60, "Titolo riga"),
   primaryTitle: textField(60, "Titolo link principale"),
   primaryUrl: urlField,
-  primaryImageUrl: urlField
+  primaryImageUrl: optionalImageUrlField
 });
 
 export const sublinkInputSchema = z.object({
   rowId: z.string().min(1),
   title: textField(60, "Titolo sottolink"),
   url: urlField,
-  imageUrl: urlField
+  imageUrl: optionalImageUrlField
 });

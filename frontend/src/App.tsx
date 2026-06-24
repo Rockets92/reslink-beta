@@ -6,7 +6,6 @@ import { SublinkEditModal } from "./components/SublinkEditModal";
 import { TopBar } from "./components/TopBar";
 import { useTheme } from "./hooks/useTheme";
 import { DEMO_WORKER_URL, workerApi } from "./lib/api";
-import { DEFAULT_IMAGE_PLACEHOLDER } from "./lib/constants";
 import { clearDeviceConfig, loadDeviceConfig, saveDeviceConfig } from "./lib/deviceConfig";
 import { sortedByPosition } from "./lib/utils";
 import type {
@@ -227,7 +226,7 @@ const App = () => {
       rowTitle: "",
       primaryTitle: "",
       primaryUrl: "https://",
-      primaryImageUrl: DEFAULT_IMAGE_PLACEHOLDER
+      primaryImageUrl: ""
     };
   }, [rowModal, rows]);
 
@@ -250,7 +249,7 @@ const App = () => {
       id: undefined,
       title: "",
       url: "https://",
-      imageUrl: DEFAULT_IMAGE_PLACEHOLDER
+      imageUrl: ""
     };
   }, [rows, sublinkModal]);
 

@@ -1,4 +1,7 @@
 import clsx from "clsx";
+import { useEffect, useState } from "react";
+import { DEFAULT_ICON_BACKDROP } from "../lib/constants";
+import { getInitial, pastelFromString, supportsTransparency } from "../lib/utils";
 
 interface TileProps {
   title: string;
@@ -21,6 +24,16 @@ export const Tile = ({
 }: TileProps) => {
   const iconSizeClass = size === "primary" ? "h-[80px] w-[80px]" : "h-[68px] w-[68px]";
 
+  const [imageFailed, setImageFailed] = useState(false);
+
+  useEffect(() => {
+    setImageFailed(false);
+  }, [imageUrl]);
+
+  const hasImage = imageUrl.trim().length > 0 && !imageFailed;
+  const palette = pastelFromString(title || imageUrl || "?");
+  const initial = getInitial(title);
+
   const base = clsx(
     "group relative flex w-[80px] min-w-[80px] flex-col items-center gap-1 text-center",
     size === "sub" ? "w-[68px] min-w-[68px]" : ""
@@ -34,7 +47,28 @@ export const Tile = ({
   const content = (
     <>
       <div className={clsx("relative", iconSizeClass)}>
-        <img src={imageUrl} alt={title} className={imageClass} loading="lazy" />
+        {hasImage ? (
+          <img
+            src={imageUrl}
+            alt={title}
+            className={imageClass}
+            style={supportsTransparency(imageUrl) ? { backgroundColor: DEFAULT_ICON_BACKDROP } : undefined}
+            loading="lazy"
+            onError={() => setImageFailed(true)}
+          />
+        ) : (
+          <div
+            role="img"
+            aria-label={title}
+            className={clsx(
+              imageClass,
+              "flex select-none items-center justify-center font-display font-bold leading-none"
+            )}
+            style={{ backgroundColor: palette.bg, color: palette.fg }}
+          >
+            <span className={size === "primary" ? "text-[34px]" : "text-[28px]"}>{initial}</span>
+          </div>
+        )}
         <div className="pointer-events-none absolute inset-0 rounded-[1.2rem] bg-gradient-to-b from-white/18 via-transparent to-black/20" />
 
         {editing ? (
