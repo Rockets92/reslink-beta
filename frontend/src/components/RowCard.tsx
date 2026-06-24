@@ -101,7 +101,7 @@ export const RowCard = ({
                 {editing ? (
                   <button
                     type="button"
-                    className="mt-0.5 grid h-[68px] min-w-[68px] place-items-center rounded-[1.05rem] border border-dashed border-white/25 bg-surface-800/70 text-[10px] font-semibold text-slate-200"
+                    className="relative mt-0.5 grid h-[68px] min-w-[68px] place-items-center rounded-[1.05rem] border border-dashed border-white/25 bg-surface-800 text-[10px] font-semibold text-slate-200"
                     onClick={() => onAddSublink(row.id)}
                   >
                     + Nuovo

@@ -1,7 +1,6 @@
 import { FormEvent, useEffect, useState } from "react";
 
 interface RowEditValues {
-  rowTitle: string;
   primaryTitle: string;
   primaryUrl: string;
   primaryImageUrl: string;
@@ -76,21 +75,6 @@ export const RowEditModal = ({
         <h2 className="font-display text-lg font-semibold text-white">{heading}</h2>
 
         <form className="mt-4 grid gap-3" onSubmit={handleSubmit}>
-          <label className="block">
-            <span className="mb-1 block text-xs text-slate-300">Titolo riga</span>
-            <input
-              value={values.rowTitle}
-              onChange={(event) =>
-                setValues((current) => ({
-                  ...current,
-                  rowTitle: event.target.value
-                }))
-              }
-              className="w-full rounded-xl border border-white/10 bg-surface-800 px-3 py-2 text-sm text-slate-100"
-              required
-            />
-          </label>
-
           <label className="block">
             <span className="mb-1 block text-xs text-slate-300">Titolo link principale</span>
             <input

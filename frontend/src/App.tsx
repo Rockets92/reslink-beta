@@ -148,7 +148,6 @@ const App = () => {
 
   const handleSaveRow = async (input: {
     rowId?: string;
-    rowTitle: string;
     primaryTitle: string;
     primaryUrl: string;
     primaryImageUrl: string;
@@ -156,7 +155,7 @@ const App = () => {
     const url = ensureWorkerUrl();
 
     const payload: SaveRowInput = {
-      title: input.rowTitle,
+      title: input.primaryTitle,
       primary: {
         title: input.primaryTitle,
         url: input.primaryUrl,
@@ -213,7 +212,6 @@ const App = () => {
       if (row) {
         return {
           rowId: row.id,
-          rowTitle: row.title,
           primaryTitle: row.primary.title,
           primaryUrl: row.primary.url,
           primaryImageUrl: row.primary.imageUrl
@@ -223,7 +221,6 @@ const App = () => {
 
     return {
       rowId: undefined,
-      rowTitle: "",
       primaryTitle: "",
       primaryUrl: "https://",
       primaryImageUrl: ""
@@ -330,7 +327,6 @@ const App = () => {
         open={rowModal.kind !== "closed"}
         heading={rowModal.kind === "edit" ? "Modifica riga" : "Nuova riga"}
         initialValues={{
-          rowTitle: rowModalValues.rowTitle,
           primaryTitle: rowModalValues.primaryTitle,
           primaryUrl: rowModalValues.primaryUrl,
           primaryImageUrl: rowModalValues.primaryImageUrl
@@ -339,7 +335,6 @@ const App = () => {
         onClose={() => setRowModal({ kind: "closed" })}
         onSubmit={async (values) => {
           await handleSaveRow({
-            rowTitle: values.rowTitle,
             primaryTitle: values.primaryTitle,
             primaryUrl: values.primaryUrl,
             primaryImageUrl: values.primaryImageUrl,

@@ -41,7 +41,7 @@ export const Tile = ({
 
   const imageClass = clsx(
     "h-full w-full rounded-[1.2rem] border border-white/10 object-cover shadow-tile transition duration-300",
-    editing ? "opacity-85" : "group-active:scale-[0.98]"
+    editing ? "" : "group-active:scale-[0.98]"
   );
 
   const content = (

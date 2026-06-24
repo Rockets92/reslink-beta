@@ -31,7 +31,6 @@ const textField = (max: number, label: string) =>
     .max(max, `${label} troppo lungo`);
 
 export const rowInputSchema = z.object({
-  title: textField(60, "Titolo riga"),
   primaryTitle: textField(60, "Titolo link principale"),
   primaryUrl: urlField,
   primaryImageUrl: optionalImageUrlField
